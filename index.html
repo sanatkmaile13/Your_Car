@@ -3,192 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AutoInsight - browse, compare and buy cars. Specs, prices, EMI planner and test-drive booking.">
-  <title>AutoInsight | Legends of the Road</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>AutoInsight</title>
+  <!-- CSS file is linked here -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <a href="#home" class="logo">AUTO<span>INSIGHT</span></a>
-    <nav id="mainNav">
-      <a href="#home">Home</a><a href="#models">Featured</a><a href="#collection">Your Cars</a><a href="#compare">Compare</a><a href="#finance">Finance</a><a href="#insights">Insights</a><a href="#contact">Contact</a>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar">
+    <h1 class="logo">AUTO<span>INSIGHT</span></h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#cars">Your Cars</a>
+      <a href="#compare">Compare</a>
     </nav>
-    <div class="top-actions">
-      <button class="icon-btn" id="openSaved" aria-label="Saved cars">&#9829; <span>Saved</span> <b id="savedCount" class="pill">0</b></button>
-      <a href="#compare" class="icon-btn" aria-label="Compare cars">&#8644; <span>Compare</span> <b id="cmpCount" class="pill">0</b></a>
-    </div>
   </header>
 
-  <!-- HERO -->
+  <!-- 2. HERO (banner) -->
   <section id="home" class="hero">
-    <div class="hero-text">
-      <p class="tag">Find &middot; Compare &middot; Buy</p>
-      <h1>Legends of the road.<br>Data behind every one.</h1>
-      <p class="sub" id="heroSub">Browse the full collection, compare any two cars side by side, plan your finance and book a test drive.</p>
-      <form id="finder" class="finder">
-        <label>Body type<select id="fBody"><option value="All">Any</option></select></label>
-        <label>Fuel<select id="fFuel"><option value="All">Any</option></select></label>
-        <label>Budget (approx. USD)<select id="fBudget"></select></label>
-        <button class="btn" type="submit">Search cars &rarr;</button>
-      </form>
-    </div>
+    <h2>Find your perfect car</h2>
+    <p>Browse cars, check their specs and compare any two.</p>
+    <a class="btn" href="#cars">View cars</a>
   </section>
 
-  <section class="statbar" id="statbar"></section>
-
-  <!-- BRANDS -->
-  <section class="wrap brands-wrap">
-    <h2>Shop by brand</h2>
-    <div id="brandChips" class="chips"></div>
-  </section>
-
-  <!-- FEATURED -->
-  <section id="models" class="wrap">
-    <h2>Featured models</h2>
-    <div id="strip" class="strip"></div>
-  </section>
-
-  <section id="showcase" class="wrap showcase">
-    <div class="info">
-      <p class="tag" id="sBrand"></p>
-      <h2 id="sName"></h2>
-      <p class="muted" id="sMeta"></p>
-      <p class="show-price" id="sPrice"></p>
-      <div class="facts" id="sFacts"></div>
-      <div class="nav-btns">
-        <button id="prev" class="btn ghost">&larr; Previous</button>
-        <button id="next" class="btn ghost">Next &rarr;</button>
-        <button id="sView" class="btn">View details</button>
-      </div>
-    </div>
-    <div class="big" id="sImg"></div>
-  </section>
-
-  <!-- YOUR CARS -->
-  <section id="collection" class="wrap">
+  <!-- 3. CAR LIST -->
+  <section id="cars" class="section">
     <h2>YOUR CARS</h2>
-    <div class="filters">
-      <input id="search" type="search" placeholder="Search brand, model, country..." aria-label="Search cars">
-      <select id="brand" aria-label="Brand"><option value="All">All brands</option></select>
-      <select id="body" aria-label="Body type"><option value="All">All body types</option></select>
-      <select id="fuel" aria-label="Fuel type"><option value="All">All fuel types</option></select>
-      <select id="trans" aria-label="Transmission"><option value="All">Any transmission</option></select>
-      <select id="seats" aria-label="Seats"><option value="All">Any seats</option></select>
-      <select id="budget" aria-label="Budget"></select>
-      <select id="era" aria-label="Model year"></select>
-      <select id="sort" aria-label="Sort">
-        <option value="year">Newest first</option>
-        <option value="yearAsc">Oldest first</option>
-        <option value="priceAsc">Price: low to high</option>
-        <option value="priceDesc">Price: high to low</option>
-        <option value="hp">Most powerful</option>
-        <option value="speed">Highest top speed</option>
-        <option value="accel">Quickest 0-100</option>
-        <option value="name">Name A-Z</option>
+
+    <!-- search + filter + sort controls -->
+    <div class="controls">
+      <input type="text" id="searchBox" placeholder="Search car name...">
+      <select id="typeFilter"><option value="All">All types</option></select>
+      <select id="sortBox">
+        <option value="none">Sort by</option>
+        <option value="hp">Highest horsepower</option>
+        <option value="priceLow">Price: low to high</option>
       </select>
-      <button id="reset" class="btn ghost">Reset filters</button>
     </div>
-    <p id="count" class="muted"></p>
-    <p class="fine">Prices are shown in the currency listed in the dataset. Budget filter and price sorting use approximate exchange rates. Tank capacity (~) is an estimate.</p>
-    <div id="grid" class="grid"></div>
-    <p id="empty" class="muted hidden">No cars match your filters.</p>
-    <div class="more"><button id="more" class="btn ghost">Show more cars</button></div>
+
+    <!-- JavaScript puts the car cards inside this empty div -->
+    <div id="carList" class="car-list"></div>
   </section>
 
-  <!-- COMPARE -->
-  <section id="compare" class="wrap compare-wrap">
+  <!-- 4. COMPARE -->
+  <section id="compare" class="section dark">
     <h2>Compare two cars</h2>
-    <p class="muted">Pick any two cars from the collection &mdash; search below, or press <b>+ Compare</b> on any car card.</p>
-    <div class="cmp-slots">
-      <div class="slot" id="slotA"></div>
-      <div class="vs">VS</div>
-      <div class="slot" id="slotB"></div>
+    <div class="controls">
+      <select id="carA"></select>
+      <select id="carB"></select>
+      <button class="btn" id="compareBtn">Compare</button>
     </div>
-    <div id="cmpResult"></div>
+    <div id="compareResult"></div>
   </section>
 
-  <!-- FINANCE -->
-  <section id="finance" class="wrap">
-    <h2>Finance planner</h2>
-    <div class="fin">
-      <div class="fin-form card-box">
-        <label>Choose a car (optional)</label>
-        <div id="finPick" class="picker"></div>
-        <div class="two">
-          <label>Car price<input id="finPrice" type="number" min="0" step="1000" value="1000000"></label>
-          <label>Currency<select id="finCur"></select></label>
-        </div>
-        <label>Down payment: <b id="finDownL">20%</b><input id="finDown" type="range" min="0" max="90" step="5" value="20"></label>
-        <label>Interest rate (per year): <b id="finRateL">8.5%</b><input id="finRate" type="range" min="1" max="20" step="0.1" value="8.5"></label>
-        <label>Tenure: <b id="finYearsL">5 years</b><input id="finYears" type="range" min="1" max="10" step="1" value="5"></label>
-      </div>
-      <div class="fin-out card-box">
-        <p class="muted">Your monthly EMI</p>
-        <p class="emi" id="emi">-</p>
-        <div class="donut" id="donut"></div>
-        <ul class="fin-list" id="finList"></ul>
-        <p class="fine">Indicative figures only. Actual rates and fees depend on the lender.</p>
-      </div>
-    </div>
-  </section>
+  <!-- 5. FOOTER -->
+  <footer>AutoInsight &copy; 2026 | College project (HTML + CSS + JavaScript)</footer>
 
-  <!-- INSIGHTS -->
-  <section id="insights" class="wrap">
-    <h2>Insights from the data</h2>
-    <div id="kpis" class="kpis"></div>
-    <div class="charts" id="charts"></div>
-  </section>
-
-  <!-- WHY -->
-  <section class="wrap why">
-    <h2>Why buy with AutoInsight</h2>
-    <div class="why-grid">
-      <div class="card-box"><h3>Compare side by side</h3><p>Put any two cars head to head and see exactly where each one wins.</p></div>
-      <div class="card-box"><h3>Clear pricing</h3><p>Every price is shown in its original currency, exactly as listed in the dataset.</p></div>
-      <div class="card-box"><h3>Finance made simple</h3><p>Plan your monthly EMI with your own down payment, rate and tenure.</p></div>
-      <div class="card-box"><h3>Test drive requests</h3><p>Open any car and request a test drive in under a minute.</p></div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="wrap contact">
-    <div>
-      <h2>Talk to us</h2>
-      <p class="muted">Questions about a car, trade-in or finance? Leave your details and a sales advisor will get back to you.</p>
-    </div>
-    <form id="contactForm" class="card-box form">
-      <label>Full name<input name="name" required autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
-      <label>Message<textarea name="msg" rows="4" required></textarea></label>
-      <button class="btn" type="submit">Send message</button>
-    </form>
-  </section>
-
-  <footer>
-    <div class="foot-grid">
-      <div><a href="#home" class="logo">AUTO<span>INSIGHT</span></a><p class="muted">Browse, compare and buy cars with the data in front of you.</p></div>
-      <div><h4>Explore</h4><a href="#collection">Your Cars</a><a href="#compare">Compare</a><a href="#finance">Finance</a><a href="#insights">Insights</a></div>
-      <div><h4>About the data</h4><p class="muted">Specs and prices come from the project dataset (8 category sheets). Tank capacity is an estimate. Photos are available for featured models; other cars show an illustration.</p></div>
-    </div>
-    <p class="copy">AutoInsight &middot; EDA + DBMS + FSD project &middot; Specs are for study use.</p>
-  </footer>
-
-  <!-- compare tray -->
-  <div id="tray" class="tray hidden"></div>
-
-  <!-- detail modal -->
-  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Car details">
-    <div class="modal-box"><button class="close" id="closeModal" aria-label="Close">&times;</button><div id="modalBody"></div></div>
-  </div>
-
-  <!-- saved drawer -->
-  <div id="drawer" class="drawer hidden" role="dialog" aria-label="Saved cars">
-    <div class="drawer-box"><div class="drawer-head"><h3>Saved cars</h3><button class="close static" id="closeDrawer" aria-label="Close">&times;</button></div><div id="drawerBody"></div></div>
-  </div>
-
-  <div id="toast" class="toast hidden" role="status"></div>
-
-  <script src="js/data.js"></script>
-  <script src="js/script.js"></script>
+  <!-- JS files are loaded at the end so the HTML exists first -->
+  <script src="cars.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
